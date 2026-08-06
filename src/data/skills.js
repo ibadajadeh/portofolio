@@ -1,0 +1,55 @@
+export const skillCategories = [
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    description: 'Interfaces that feel fast, fluid and alive.',
+    icon: 'layout',
+    accent: '#8b5cf6',
+    skills: [
+      { name: 'HTML', level: 95 },
+      { name: 'CSS', level: 92 },
+      { name: 'JavaScript', level: 85 },
+      { name: 'React', level: 80 },
+      { name: 'Tailwind CSS', level: 93 },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    description: 'Robust APIs and services built to scale.',
+    icon: 'server',
+    accent: '#a855f7',
+    skills: [
+      { name: 'Node.js', level: 86 },
+      { name: 'Express', level: 85 },
+      { name: 'PHP', level: 92 },
+      { name: 'Laravel', level: 92 },
+    ],
+  },
+  {
+    id: 'database',
+    title: 'Database',
+    description: 'Designing schemas for reliability and speed.',
+    icon: 'database',
+    accent: '#f59e0b',
+    skills: [
+      { name: 'MySQL', level: 89 },
+      { name: 'PostgreSQL', level: 80 },
+      { name: 'Neon', level: 80 },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    description: 'The workflow that keeps quality high.',
+    icon: 'wrench',
+    accent: '#fbbf24',
+    skills: [
+      { name: 'Git', level: 90 },
+      { name: 'GitHub', level: 91 },
+      { name: 'VS Code', level: 94 },
+      { name: 'Figma', level: 96 },
+      { name: 'Postman', level: 79 },
+    ],
+  },
+]
