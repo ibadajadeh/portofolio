@@ -64,11 +64,7 @@ function ContactCard({ channel }) {
       className="glass group flex items-center gap-4 rounded-2xl p-4 shadow-card transition-shadow duration-400 hover:border-white/25 hover:shadow-card-hover"
     >
       <span
-        className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white transition-transform duration-300 group-hover:scale-110"
-        style={{
-          background: `linear-gradient(135deg, ${channel.accent}, rgba(255,255,255,0.12))`,
-          boxShadow: `0 0 18px ${channel.accent}44`,
-        }}
+        className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition-transform duration-300 group-hover:scale-105"
       >
         {channel.name ? (
           <Icon name={channel.name} className="size-5" />
@@ -103,10 +99,6 @@ function ContactForm() {
 
   return (
     <div className="glass relative overflow-hidden rounded-3xl p-7 shadow-card sm:p-10">
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 size-56 rounded-full bg-secondary/20 blur-[90px]"
-      />
       <h3 className="font-display text-2xl font-semibold text-white">
         Let&apos;s work together
       </h3>
@@ -194,7 +186,7 @@ function ContactForm() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="group relative inline-flex items-center justify-center gap-2 self-start overflow-hidden rounded-full bg-gradient-to-r from-primary to-secondary px-8 py-3.5 text-sm font-medium text-white shadow-glow transition-all duration-300 hover:shadow-[0_0_34px_rgba(139,92,246,0.55)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-80"
+              className="group relative inline-flex items-center justify-center gap-2 self-start overflow-hidden rounded-full bg-white px-7 py-3 text-sm font-semibold text-zinc-950 shadow-sm transition-all duration-200 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-70"
             >
               <span className="relative z-10 flex items-center gap-2">
                 {status === 'sending' ? (

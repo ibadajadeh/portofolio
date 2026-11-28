@@ -32,7 +32,7 @@ export default function SocialLinks({ className, size = 'md' }) {
             whileTap={{ scale: 0.94 }}
             transition={{ duration: 0.25 }}
             className={cn(
-              'glass flex items-center justify-center text-white/75 transition-colors duration-300 hover:border-primary-light/50 hover:text-white hover:shadow-glow',
+              'glass flex items-center justify-center text-slate-400 transition-colors duration-200 hover:border-white/25 hover:text-white',
               box,
             )}
           >

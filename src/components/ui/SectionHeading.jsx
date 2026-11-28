@@ -15,21 +15,23 @@ export default function SectionHeading({
     <Reveal
       variant="up"
       className={cn(
-        'mb-14 flex flex-col gap-5 md:mb-20',
+        'mb-12 flex flex-col gap-4 md:mb-16',
         isCenter && 'items-center text-center',
         className,
       )}
     >
-      <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs tracking-widest text-primary-light uppercase">
-        <span className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(245,158,11,0.8)]" />
-        {eyebrow}
-      </span>
-      <h2 className="font-display text-4xl leading-tight font-semibold tracking-tight text-white md:text-5xl lg:text-6xl">
+      {eyebrow && (
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 text-xs font-mono tracking-wider text-slate-300 uppercase backdrop-blur-sm">
+          <span className="size-1.5 rounded-full bg-primary-light" />
+          {eyebrow}
+        </span>
+      )}
+      <h2 className="font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
         {title}{' '}
-        {highlight && <span className="text-gradient">{highlight}</span>}
+        {highlight && <span className="text-gradient-primary">{highlight}</span>}
       </h2>
       {description && (
-        <p className={cn('max-w-2xl text-base leading-relaxed md:text-lg', isCenter && 'mx-auto')}>
+        <p className={cn('max-w-2xl text-base leading-relaxed text-slate-400', isCenter && 'mx-auto')}>
           {description}
         </p>
       )}

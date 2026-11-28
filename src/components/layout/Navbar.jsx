@@ -19,21 +19,21 @@ function Logo({ onClick }) {
       className="group flex items-center gap-3"
       aria-label="Go to top"
     >
-      <span className="relative flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary shadow-glow transition-transform duration-300 group-hover:scale-105">
-        <svg viewBox="0 0 64 64" className="size-5" aria-hidden="true">
+      <span className="relative flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <svg viewBox="0 0 64 64" className="size-4" aria-hidden="true">
           <path
             d="M24 20l-10 12 10 12M40 20l10 12-10 12M35 18l-6 28"
             fill="none"
-            stroke="#fff"
-            strokeWidth="6"
+            stroke="currentColor"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </svg>
       </span>
-      <span className="font-display text-lg font-semibold tracking-tight text-white">
+      <span className="font-display text-base font-semibold tracking-tight text-white">
         {profile.firstName}
-        <span className="text-gradient">.dev</span>
+        <span className="text-slate-400">.dev</span>
       </span>
     </a>
   )
@@ -75,17 +75,17 @@ export default function Navbar() {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: EASE, delay: 0.15 }}
+        transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
           scrolled
-            ? 'border-b border-white/10 bg-background/75 shadow-card backdrop-blur-xl'
+            ? 'border-b border-white/8 bg-background/80 shadow-card backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent',
         )}
       >
         <nav
           className={cn(
-            'mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-500 lg:px-8',
+            'mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8',
             scrolled ? 'py-3' : 'py-5',
           )}
           aria-label="Primary"
@@ -104,20 +104,16 @@ export default function Navbar() {
                       handleNav(link.href)
                     }}
                     className={cn(
-                      'group relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300',
-                      isActive ? 'text-white' : 'text-white/60 hover:text-white',
+                      'group relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200',
+                      isActive ? 'text-white' : 'text-slate-400 hover:text-white',
                     )}
                   >
                     <span className="relative z-10">{link.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-primary-light to-secondary transition-transform duration-300 group-hover:scale-x-100"
-                    />
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        transition={{ duration: 0.45, ease: EASE }}
-                        className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-white/15"
+                        transition={{ duration: 0.35, ease: EASE }}
+                        className="absolute inset-0 rounded-full bg-white/[0.08] ring-1 ring-white/10"
                         aria-hidden="true"
                       />
                     )}
@@ -132,7 +128,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="glass flex size-11 items-center justify-center rounded-xl text-white transition-colors hover:border-white/30 lg:hidden"
+            className="glass flex size-10 items-center justify-center rounded-xl text-white transition-colors hover:border-white/20 lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -145,20 +141,20 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-background-deep/85 backdrop-blur-2xl lg:hidden"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-background-deep/95 backdrop-blur-2xl lg:hidden"
           >
-            <ul className="flex w-full max-w-sm flex-col items-center gap-1 px-6">
+            <ul className="flex w-full max-w-sm flex-col items-center gap-2 px-6">
               {navLinks.map((link, i) => {
                 const isActive = active === link.href.slice(1)
                 return (
                   <motion.li
                     key={link.href}
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 12 }}
-                    transition={{ delay: 0.06 * i, duration: 0.4, ease: EASE }}
-                    className="w-full"
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ delay: 0.04 * i, duration: 0.3, ease: EASE }}
+                    className="w-full text-center"
                   >
                     <a
                       href={link.href}
@@ -167,35 +163,18 @@ export default function Navbar() {
                         handleNav(link.href)
                       }}
                       className={cn(
-                        'flex items-center justify-between rounded-2xl px-6 py-3.5 font-display text-2xl font-semibold tracking-tight transition-colors',
+                        'block rounded-xl px-4 py-3 font-display text-lg font-medium transition-colors',
                         isActive
                           ? 'bg-white/10 text-white'
-                          : 'text-white/60 hover:text-white',
+                          : 'text-slate-400 hover:text-white',
                       )}
                     >
-                      <span>{link.label}</span>
-                      <span
-                        className={cn(
-                          'font-mono text-xs text-white/30',
-                          isActive && 'text-primary-light',
-                        )}
-                      >
-                        0{i + 1}
-                      </span>
+                      {link.label}
                     </a>
                   </motion.li>
                 )
               })}
             </ul>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mt-8 font-mono text-xs tracking-[0.3em] text-white/35 uppercase"
-            >
-              {profile.role}
-            </motion.p>
           </motion.div>
         )}
       </AnimatePresence>

@@ -10,14 +10,14 @@ export default function GlassCard({
 }) {
   return (
     <motion.div
-      whileHover={hoverable ? { y: -6 } : undefined}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={hoverable ? { y: -4 } : undefined}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'glass relative rounded-3xl shadow-card',
-        hoverable && 'transition-shadow duration-500 will-change-transform',
+        'glass relative rounded-2xl shadow-card',
+        hoverable && 'transition-all duration-300 will-change-transform',
         hoverable &&
           glow &&
-          'hover:shadow-card-hover hover:border-primary-light/40',
+          'hover:shadow-card-hover hover:border-white/20',
         className,
       )}
       {...rest}

@@ -27,7 +27,7 @@ export default function BackToTop() {
           transition={{ duration: 0.4, ease: EASE }}
           whileHover={{ y: -4 }}
           whileTap={{ scale: 0.92 }}
-          className="glass fixed right-5 bottom-5 z-50 flex size-12 items-center justify-center rounded-2xl text-white shadow-card transition-colors duration-300 hover:border-primary-light/50 hover:shadow-glow sm:right-8 sm:bottom-8"
+          className="glass fixed right-5 bottom-5 z-50 flex size-11 items-center justify-center rounded-xl text-slate-300 shadow-card transition-colors duration-200 hover:border-white/30 hover:text-white sm:right-8 sm:bottom-8"
         >
           <ArrowUp className="size-5" />
         </motion.button>

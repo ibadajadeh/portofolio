@@ -13,7 +13,7 @@ export default function NotFound() {
         transition={{ duration: 0.7, ease: EASE }}
         className="glass flex max-w-lg flex-col items-center gap-6 rounded-3xl p-12 text-center shadow-card-hover"
       >
-        <span className="flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-secondary shadow-glow">
+        <span className="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-white shadow-sm">
           <Compass className="size-9 text-white" />
         </span>
         <div>

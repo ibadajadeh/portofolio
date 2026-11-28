@@ -1,29 +1,30 @@
 export const profile = {
-  name: 'M. Rizqullah Izzatul Ibad',
+  name: 'M. Rizqullah Ibad',
+  fullName: 'M. Rizqullah Izzatul Ibad',
   firstName: 'Ibad',
   role: 'Software Engineer',
-  title: 'As a FrontEnd Developer',
+  title: 'Full Stack & Frontend Developer',
   tagline:
-    'I design and build premium digital experiences — fast, accessible and beautifully engineered.',
+    'Building modern, reliable web applications with clean code and intuitive user interfaces.',
   biography: [
-    'I’m a software engineer who believes great products are born at the intersection of design and engineering. Over the past five years I’ve shipped web applications used by thousands of people across e-commerce, IoT and SaaS.',
-    'My focus is on clean architecture, pixel-perfect interfaces and the small details that make software feel effortless. I care about performance budgets as much as animation curves.',
+    'I am a software engineer focused on building performant web applications and responsive user interfaces. I enjoy turning real-world problems and requirements into clean, dependable software.',
+    'My core toolkit revolves around React, Tailwind CSS, Laravel, and modern JavaScript/PHP ecosystems. I care about maintainable architecture, accessibility, and delivering a smooth end-user experience.',
   ],
   email: 'rizqullahibad119@gmail.com',
   phone: '+62 881-036-149-343',
   whatsapp: '0881036149343',
   location: 'Sidoarjo, Indonesia',
   github: 'https://github.com/ibadajadeh',
-  linkedin: 'www.linkedin.com/in/rizqullah-ibad-423908383',
+  linkedin: 'https://www.linkedin.com/in/rizqullah-ibad-423908383',
   instagram: 'https://www.instagram.com/ibatul_mantul',
   resumeUrl: '/resume.pdf',
-  availability: 'Available for freelance',
-  yearsExperience: 5,
+  availability: 'Available for new opportunities',
+  yearsExperience: 4,
 }
 
 export const stats = [
-  { label: 'Projects Completed', value: 48, suffix: '+' },
-  { label: 'Years Experience', value: 5, suffix: '+' },
-  { label: 'Technologies', value: 20, suffix: '+' },
-  { label: 'Clients', value: 15, suffix: '+' },
+  { label: 'Projects Completed', value: 12, suffix: '+' },
+  { label: 'Years Experience', value: 4, suffix: '+' },
+  { label: 'Technologies', value: 16, suffix: '+' },
+  { label: 'Happy Clients', value: 10, suffix: '+' },
 ]

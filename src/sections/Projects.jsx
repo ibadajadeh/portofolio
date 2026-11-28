@@ -1,18 +1,30 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Folder } from 'lucide-react'
 import { projects } from '../data/projects'
 import SectionHeading from '../components/ui/SectionHeading'
 import Chip from '../components/ui/Chip'
 import BrandIcon from '../components/ui/BrandIcon'
+import ProjectModal from '../components/ui/ProjectModal'
 import { staggerContainer, fadeUp, EASE } from '../utils/motion'
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onSelect }) {
   return (
     <motion.article
       variants={fadeUp}
       whileHover={{ y: -8 }}
       transition={{ duration: 0.4, ease: EASE }}
-      className="glass group relative flex flex-col overflow-hidden rounded-3xl shadow-card transition-shadow duration-500 hover:shadow-card-hover"
+      onClick={() => onSelect(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onSelect(project)
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${project.title} details`}
+      className="glass group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl shadow-card transition-shadow duration-500 hover:shadow-card-hover"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <img
@@ -21,15 +33,15 @@ function ProjectCard({ project }) {
           loading="lazy"
           width={800}
           height={500}
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-105"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-background-deep/80 via-transparent to-transparent"
         />
-        <span className="glass absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-white/90">
+        <span className="glass absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-white/90">
           <Folder className="size-3.5" />
-          Case study
+          Project
         </span>
       </div>
 
@@ -53,21 +65,17 @@ function ProjectCard({ project }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`${project.title} on GitHub`}
+            onClick={(e) => e.stopPropagation()}
             className="glass flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/30 hover:text-white"
           >
             <BrandIcon name="github" className="size-4" />
             Code
           </a>
-          <a
-            href={project.live}
-            target={project.live.startsWith('http') ? '_blank' : '_self'}
-            rel="noreferrer"
-            aria-label={`${project.title} live demo`}
-            className="group/demo flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-4 py-2 text-sm font-medium text-white shadow-glow transition-[filter] duration-300 hover:brightness-110"
-          >
-            Live Demo
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/demo:translate-x-0.5 group-hover/demo:-translate-y-0.5" />
-          </a>
+
+          <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-white/50 transition-colors duration-300 group-hover:text-primary-light">
+            Details
+            <ArrowUpRight className="size-4" />
+          </span>
         </div>
       </div>
     </motion.article>
@@ -75,6 +83,8 @@ function ProjectCard({ project }) {
 }
 
 export default function Projects() {
+  const [selected, setSelected] = useState(null)
+
   return (
     <section id="projects" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -93,10 +103,16 @@ export default function Projects() {
           className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onSelect={setSelected}
+            />
           ))}
         </motion.div>
       </div>
+
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }
