@@ -20,18 +20,9 @@ export default function Loader() {
           initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="relative flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-secondary shadow-glow"
+          className="relative flex size-20 items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-zinc-900/80 shadow-card"
         >
-          <svg viewBox="0 0 64 64" className="size-10" aria-hidden="true">
-            <path
-              d="M24 20l-10 12 10 12M40 20l10 12-10 12M35 18l-6 28"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <img src="/logo.png" alt="Ibad logo" className="size-full object-cover" />
         </motion.div>
       </div>
 

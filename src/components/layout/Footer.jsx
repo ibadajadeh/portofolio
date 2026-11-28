@@ -21,17 +21,8 @@ export default function Footer() {
               className="flex items-center gap-2.5"
               aria-label="Go to top"
             >
-              <span className="flex size-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white">
-                <svg viewBox="0 0 64 64" className="size-3.5" aria-hidden="true">
-                  <path
-                    d="M24 20l-10 12 10 12M40 20l10 12-10 12M35 18l-6 28"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+              <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-zinc-900/60">
+                <img src="/logo.png" alt="Ibad logo" className="size-full object-cover" />
               </span>
               <span className="font-display text-base font-semibold text-white">
                 {profile.firstName}

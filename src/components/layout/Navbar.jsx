@@ -19,17 +19,8 @@ function Logo({ onClick }) {
       className="group flex items-center gap-3"
       aria-label="Go to top"
     >
-      <span className="relative flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-        <svg viewBox="0 0 64 64" className="size-4" aria-hidden="true">
-          <path
-            d="M24 20l-10 12 10 12M40 20l10 12-10 12M35 18l-6 28"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+      <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-zinc-900/60 shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <img src="/logo.png" alt="Ibad logo" className="size-full object-cover" />
       </span>
       <span className="font-display text-base font-semibold tracking-tight text-white">
         {profile.firstName}
