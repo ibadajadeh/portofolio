@@ -1,0 +1,10 @@
+import { useContext } from 'react'
+import { ProjectsContext } from '../context/projectsStore'
+
+export function useProjects() {
+  const ctx = useContext(ProjectsContext)
+  if (!ctx) {
+    throw new Error('useProjects must be used inside ProjectsProvider')
+  }
+  return ctx
+}

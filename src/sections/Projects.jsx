@@ -1,81 +1,91 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Folder } from 'lucide-react'
-import { projects } from '../data/projects'
+import { ArrowUpRight } from 'lucide-react'
+import { useProjects } from '../hooks/useProjects'
 import SectionHeading from '../components/ui/SectionHeading'
 import Chip from '../components/ui/Chip'
 import BrandIcon from '../components/ui/BrandIcon'
+import Button from '../components/ui/Button'
 import ProjectModal from '../components/ui/ProjectModal'
-import { staggerContainer, fadeUp, EASE } from '../utils/motion'
+import { fadeUp, EASE } from '../utils/motion'
 
-function ProjectCard({ project, onSelect }) {
+function ProjectRow({ project, index, onSelect }) {
+  const isReversed = index % 2 === 1
+
   return (
     <motion.article
       variants={fadeUp}
-      whileHover={{ y: -8 }}
-      transition={{ duration: 0.4, ease: EASE }}
-      onClick={() => onSelect(project)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onSelect(project)
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open ${project.title} details`}
-      className="glass group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl shadow-card transition-shadow duration-500 hover:shadow-card-hover"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.55, ease: EASE }}
+      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      {/* Image frame — flat solid background container */}
+      <div
+        onClick={() => onSelect(project)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onSelect(project)
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-label={`Open ${project.title} details`}
+        className={`group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-card transition-shadow duration-300 hover:shadow-card-hover ${
+          isReversed ? 'lg:order-2' : ''
+        }`}
+      >
         <img
           src={project.image}
           alt={`${project.title} preview`}
           loading="lazy"
           width={800}
           height={500}
-          className="h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-background-deep/80 via-transparent to-transparent"
-        />
-        <span className="glass absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-white/90">
-          <Folder className="size-3.5" />
-          Project
-        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="font-display text-xl font-semibold text-white transition-colors duration-300 group-hover:text-primary-light">
+      {/* Text & Olive Pill CTA side */}
+      <div className={`flex flex-col items-start ${isReversed ? 'lg:order-1' : ''}`}>
+        <span className="font-mono text-[11px] tracking-widest text-primary uppercase">
+          {String(index + 1).padStart(2, '0')} // Project
+        </span>
+
+        <h3 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
           {project.title}
         </h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-white/55">
+
+        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
           {project.description}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <Chip key={t}>{t}</Chip>
-          ))}
-        </div>
+        {project.tech?.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <Chip key={t}>{t}</Chip>
+            ))}
+          </div>
+        )}
 
-        <div className="mt-6 flex items-center gap-3">
-          <a
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <Button onClick={() => onSelect(project)}>
+            View Details
+            <ArrowUpRight className="size-4" />
+          </Button>
+
+          <Button
+            variant="ghost"
+            as="a"
             href={project.github}
             target="_blank"
             rel="noreferrer"
             aria-label={`${project.title} on GitHub`}
-            onClick={(e) => e.stopPropagation()}
-            className="glass flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/30 hover:text-white"
           >
             <BrandIcon name="github" className="size-4" />
             Code
-          </a>
-
-          <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-white/50 transition-colors duration-300 group-hover:text-primary-light">
-            Details
-            <ArrowUpRight className="size-4" />
-          </span>
+          </Button>
         </div>
       </div>
     </motion.article>
@@ -83,33 +93,36 @@ function ProjectCard({ project, onSelect }) {
 }
 
 export default function Projects() {
+  const { projects } = useProjects()
   const [selected, setSelected] = useState(null)
 
   return (
-    <section id="projects" className="relative scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    /* BAND 5 (Wireframe): White Band — Alternating Zig-Zag 2-Column Rows */
+    <section id="projects" className="relative scroll-mt-20 bg-background py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Featured work"
-          title="Projects I'm"
-          highlight="proud of"
-          description="A selection of products I've designed and engineered — from e-commerce platforms to realtime IoT dashboards."
+          title="Projects I've"
+          highlight="Built"
+          description="A selection of web applications and platforms I've designed and engineered."
         />
 
-        <motion.div
-          variants={staggerContainer(0.12)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={setSelected}
-            />
-          ))}
-        </motion.div>
+        <div className="flex flex-col gap-16 md:gap-24">
+          {projects.length === 0 ? (
+            <p className="py-12 text-center text-sm text-muted">
+              No projects added yet.
+            </p>
+          ) : (
+            projects.map((project, index) => (
+              <ProjectRow
+                key={project.id}
+                project={project}
+                index={index}
+                onSelect={setSelected}
+              />
+            ))
+          )}
+        </div>
       </div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />

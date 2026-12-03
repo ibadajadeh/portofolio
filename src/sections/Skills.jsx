@@ -1,9 +1,9 @@
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Layout, Server, Database, Wrench } from 'lucide-react'
+import { Database, Layout, Maximize2, Minimize2, Server, Wrench } from 'lucide-react'
 import { skillCategories } from '../data/skills'
-import SectionHeading from '../components/ui/SectionHeading'
-import Reveal from '../components/ui/Reveal'
-import { staggerContainer, fadeUp, EASE } from '../utils/motion'
+import { useProjects } from '../hooks/useProjects'
+import { EASE } from '../utils/motion'
 
 const categoryIcons = {
   layout: Layout,
@@ -12,101 +12,206 @@ const categoryIcons = {
   wrench: Wrench,
 }
 
-function CategoryCard({ category }) {
-  const Icon = categoryIcons[category.icon]
+function normalizeTech(str) {
+  return str.trim().toLowerCase()
+}
 
-  return (
-    <motion.article
-      variants={fadeUp}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.3, ease: EASE }}
-      className="glass group relative flex flex-col gap-5 overflow-hidden rounded-2xl p-6 shadow-card transition-all duration-300 hover:border-white/20 hover:shadow-card-hover"
-    >
-      <div className="flex items-center gap-3.5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 shadow-sm transition-colors duration-300 group-hover:border-primary-light/40 group-hover:text-white">
-          <Icon className="size-5" />
-        </span>
-        <div>
-          <h3 className="font-display text-base font-semibold text-white">
-            {category.title}
-          </h3>
-          <p className="text-xs text-slate-400">{category.description}</p>
-        </div>
-      </div>
-
-      {/* Clean modern skill badges instead of arbitrary percentage bars */}
-      <div className="flex flex-wrap gap-2 pt-1">
-        {category.skills.map((skill) => (
-          <span
-            key={skill.name}
-            className="inline-flex items-center rounded-lg border border-white/8 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
-          >
-            {skill.name}
-          </span>
-        ))}
-      </div>
-    </motion.article>
-  )
+function matchesSkill(projectTech, skillName) {
+  const a = normalizeTech(projectTech)
+  const b = normalizeTech(skillName)
+  if (a === b) return true
+  if (b === 'php' && a.startsWith('php')) return true
+  return false
 }
 
 export default function Skills() {
+  const [expandedId, setExpandedId] = useState(null)
+  const { projects } = useProjects()
+
+  const skillUsage = useMemo(() => {
+    const map = new Map()
+    skillCategories.forEach((cat) => {
+      cat.skills.forEach((skill) => {
+        const names = projects
+          .filter((p) => p.tech?.some((t) => matchesSkill(t, skill.name)))
+          .map((p) => p.title)
+        map.set(skill.name, names)
+      })
+    })
+    return map
+  }, [projects])
+
+  const hasExpanded = expandedId !== null
+
   return (
-    <section id="skills" className="relative scroll-mt-24 py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading
-          eyebrow="Tech Stack"
-          title="Skills &"
-          highlight="Technologies"
-          description="A solid foundation across modern frontend, backend architectures, databases, and tooling."
-        />
+    <section id="skills" className="relative scroll-mt-20 bg-surface py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <div className="mb-10">
+          <span className="font-mono text-xs tracking-widest text-primary uppercase">
+            02 // Technical Stack
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Tools &amp; Technologies
+          </h2>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+            Click any card below to expand and see where each technology is used.
+          </p>
+        </div>
 
-        <motion.div
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
-        >
-          {skillCategories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
-          ))}
-        </motion.div>
+        {/* Stable 12-column CSS grid — cards never unmount or disappear */}
+        <div className="grid grid-cols-12 gap-5">
+          {skillCategories.map((category, idx) => {
+            const Icon = categoryIcons[category.icon]
+            const isExpanded = expandedId === category.id
 
-        <Reveal variant="up" delay={0.15} className="mt-8">
-          <div className="glass overflow-hidden rounded-2xl px-6 py-4">
-            <div className="flex w-max items-center gap-8 animate-marquee">
-              {[...Array(2)].map((_, dup) => (
-                <div
-                  key={dup}
-                  className="flex items-center gap-8"
-                  aria-hidden={dup === 1}
+            const gridSpan = isExpanded
+              ? 'order-first col-span-12'
+              : hasExpanded
+                ? 'col-span-12 sm:col-span-4'
+                : 'col-span-12 sm:col-span-6 lg:col-span-3'
+
+            if (isExpanded) {
+              return (
+                <article
+                  key={category.id}
+                  className={`${gridSpan} rounded-3xl border-2 border-primary/45 bg-white p-6 shadow-card-hover transition-all duration-300 sm:p-9`}
                 >
-                  {[
-                    'React',
-                    'JavaScript',
-                    'Tailwind CSS',
-                    'Laravel',
-                    'PHP',
-                    'Node.js',
-                    'MySQL',
-                    'PostgreSQL',
-                    'Git',
-                    'REST APIs',
-                    'Figma',
-                  ].map((tech) => (
-                    <span
-                      key={`${dup}-${tech}`}
-                      className="flex items-center gap-2.5 font-mono text-xs whitespace-nowrap text-slate-400 transition-colors hover:text-slate-200"
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
+                    <div className="flex items-center gap-4">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white">
+                        <Icon className="size-6" strokeWidth={1.8} />
+                      </span>
+                      <div>
+                        <span className="font-mono text-xs font-semibold text-primary">
+                          {String(idx + 1).padStart(2, '0')} // CATEGORY
+                        </span>
+                        <h3 className="mt-0.5 font-display text-2xl font-bold text-ink sm:text-3xl">
+                          {category.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted">
+                          {category.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(null)}
+                      aria-label={`Collapse ${category.title}`}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-primary hover:bg-primary hover:text-white"
                     >
-                      <span className="size-1 rounded-full bg-slate-500" />
-                      {tech}
+                      <Minimize2 className="size-3.5" />
+                      <span>Close</span>
+                    </button>
+                  </div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, ease: EASE }}
+                    className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
+                  >
+                    {category.skills.map((skill) => {
+                      const matchedProjects = skillUsage.get(skill.name) ?? []
+                      return (
+                        <div
+                          key={skill.name}
+                          className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-white"
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white font-mono text-xs font-bold text-primary">
+                              {skill.code}
+                            </span>
+                            <div>
+                              <p className="font-display text-base font-bold text-ink">
+                                {skill.name}
+                              </p>
+                              <p className="font-mono text-[10px] tracking-wider text-muted uppercase">
+                                {skill.role}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="border-t border-line/80 pt-2.5">
+                            {matchedProjects.length > 0 ? (
+                              <p className="text-xs text-muted">
+                                <span className="font-mono text-[10px] font-semibold text-primary uppercase">
+                                  Used in:{' '}
+                                </span>
+                                <span className="font-medium text-ink">
+                                  {matchedProjects.join(', ')}
+                                </span>
+                              </p>
+                            ) : (
+                              <p className="font-mono text-[10px] text-faint">
+                                Core workflow &amp; daily toolkit
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </motion.div>
+                </article>
+              )
+            }
+
+            return (
+              <article
+                key={category.id}
+                onClick={() => setExpandedId(category.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setExpandedId(category.id)
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-expanded={false}
+                aria-label={`Expand ${category.title} skills`}
+                className={`${gridSpan} group flex cursor-pointer flex-col justify-between rounded-3xl border border-line bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-card-hover`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-10 items-center justify-center rounded-xl border border-line bg-surface text-primary transition-colors group-hover:border-primary/30 group-hover:bg-primary group-hover:text-white">
+                      <Icon className="size-5" strokeWidth={1.8} />
                     </span>
-                  ))}
+                    <span className="flex items-center gap-2 font-mono text-xs text-faint">
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
+                      <Maximize2 className="size-3.5 transition-transform duration-200 group-hover:scale-110 group-hover:text-primary" />
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-lg font-bold text-ink transition-colors group-hover:text-primary">
+                    {category.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                    {category.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink/85"
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+
+                <div className="mt-6 flex items-center justify-between border-t border-line pt-4 font-mono text-[10px] tracking-wider text-muted uppercase">
+                  <span>{category.skills.length} tools</span>
+                  <span className="text-primary transition-transform duration-200 group-hover:translate-x-0.5">
+                    Expand &rarr;
+                  </span>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

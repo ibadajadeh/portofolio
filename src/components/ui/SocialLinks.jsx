@@ -14,13 +14,13 @@ const socials = [
 export default function SocialLinks({ className, size = 'md' }) {
   const box =
     size === 'lg'
-      ? 'size-12 rounded-2xl'
+      ? 'size-11 rounded-full'
       : size === 'sm'
-        ? 'size-9 rounded-lg'
-        : 'size-10 rounded-xl'
+        ? 'size-8 rounded-full'
+        : 'size-9 rounded-full'
 
   return (
-    <ul className={cn('flex flex-wrap items-center gap-3', className)}>
+    <ul className={cn('flex flex-wrap items-center gap-2.5', className)}>
       {socials.map((s) => (
         <li key={s.name}>
           <motion.a
@@ -28,15 +28,15 @@ export default function SocialLinks({ className, size = 'md' }) {
             target={s.name === 'whatsapp' || s.name === 'mail' ? '_self' : '_blank'}
             rel="noreferrer"
             aria-label={s.label}
-            whileHover={{ y: -4, scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
-            transition={{ duration: 0.25 }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.2 }}
             className={cn(
-              'glass flex items-center justify-center text-slate-400 transition-colors duration-200 hover:border-white/25 hover:text-white',
+              'flex items-center justify-center border border-line-strong bg-white text-muted transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white',
               box,
             )}
           >
-            <BrandIcon name={s.name} className={size === 'lg' ? 'size-5' : 'size-4'} />
+            <BrandIcon name={s.name} className={size === 'lg' ? 'size-4' : 'size-3.5'} />
           </motion.a>
         </li>
       ))}

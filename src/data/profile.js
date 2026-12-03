@@ -1,3 +1,12 @@
+import { experience } from './experience'
+
+const earliestYear = experience.reduce((min, item) => {
+  const y = Number.parseInt(item.year, 10)
+  return Number.isFinite(y) && y < min ? y : min
+}, new Date().getFullYear())
+
+const yearsActive = Math.max(1, new Date().getFullYear() - earliestYear)
+
 export const profile = {
   name: 'M. Rizqullah Ibad',
   fullName: 'M. Rizqullah Izzatul Ibad',
@@ -7,8 +16,8 @@ export const profile = {
   tagline:
     'Building modern, reliable web applications with clean code and intuitive user interfaces.',
   biography: [
-    'I am a software engineer focused on building performant web applications and responsive user interfaces. I enjoy turning real-world problems and requirements into clean, dependable software.',
-    'My core toolkit revolves around React, Tailwind CSS, Laravel, and modern JavaScript/PHP ecosystems. I care about maintainable architecture, accessibility, and delivering a smooth end-user experience.',
+    'I am a software engineering student at SMK Telkom Sidoarjo (SIJA) focused on building modern web applications and intuitive user interfaces. Since 2024, I have been turning real-world ideas into functional products like Ternakku, Bengkelin, and JobSeek.',
+    'My core toolkit revolves around React, Tailwind CSS, Laravel, PHP Native, Node.js, and relational databases like MySQL and PostgreSQL. I care deeply about clean UI/UX design, maintainable code, and smooth end-user experiences.',
   ],
   email: 'rizqullahibad119@gmail.com',
   phone: '+62 881-036-149-343',
@@ -19,12 +28,6 @@ export const profile = {
   instagram: 'https://www.instagram.com/ibatul_mantul',
   resumeUrl: '/resume.pdf',
   availability: 'Available for new opportunities',
-  yearsExperience: 4,
+  startYear: earliestYear,
+  yearsExperience: yearsActive,
 }
-
-export const stats = [
-  { label: 'Projects Completed', value: 12, suffix: '+' },
-  { label: 'Years Experience', value: 4, suffix: '+' },
-  { label: 'Technologies', value: 16, suffix: '+' },
-  { label: 'Happy Clients', value: 10, suffix: '+' },
-]

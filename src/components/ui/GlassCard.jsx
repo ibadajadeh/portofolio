@@ -13,11 +13,9 @@ export default function GlassCard({
       whileHover={hoverable ? { y: -4 } : undefined}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'glass relative rounded-2xl shadow-card',
+        'flat-card relative rounded-2xl shadow-card',
         hoverable && 'transition-all duration-300 will-change-transform',
-        hoverable &&
-          glow &&
-          'hover:shadow-card-hover hover:border-white/20',
+        hoverable && glow && 'hover:border-line-strong hover:shadow-card-hover',
         className,
       )}
       {...rest}

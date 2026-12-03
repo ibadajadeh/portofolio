@@ -8,7 +8,7 @@ export default function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600)
+    const onScroll = () => setVisible(window.scrollY > 500)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -21,15 +21,15 @@ export default function BackToTop() {
           type="button"
           onClick={() => scrollToTop()}
           aria-label="Back to top"
-          initial={{ opacity: 0, y: 24, scale: 0.8 }}
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.8 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          whileHover={{ y: -4 }}
-          whileTap={{ scale: 0.92 }}
-          className="glass fixed right-5 bottom-5 z-50 flex size-11 items-center justify-center rounded-xl text-slate-300 shadow-card transition-colors duration-200 hover:border-white/30 hover:text-white sm:right-8 sm:bottom-8"
+          exit={{ opacity: 0, y: 20, scale: 0.9 }}
+          transition={{ duration: 0.3, ease: EASE }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.95 }}
+          className="fixed right-5 bottom-5 z-50 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-white text-ink shadow-card transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white sm:right-8 sm:bottom-8"
         >
-          <ArrowUp className="size-5" />
+          <ArrowUp className="size-4" />
         </motion.button>
       )}
     </AnimatePresence>

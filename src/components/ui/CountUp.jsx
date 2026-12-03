@@ -7,32 +7,36 @@ const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
 export default function CountUp({
   end,
   suffix = '',
-  duration = 2,
+  duration = 1.4,
   className,
 }) {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.4 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 })
   const [value, setValue] = useState(0)
   const reduced = usePrefersReducedMotion()
-  const started = useRef(false)
+  const currentRef = useRef(0)
 
   useEffect(() => {
-    if (!inView || started.current) return undefined
-    started.current = true
+    if (!inView) return undefined
 
     if (reduced) {
+      currentRef.current = end
       setValue(end)
       return undefined
     }
 
     let rafId
+    const from = currentRef.current
     const start = performance.now()
+
     const tick = (now) => {
       const t = Math.min((now - start) / (duration * 1000), 1)
-      setValue(Math.round(easeOutExpo(t) * end))
+      const next = Math.round(from + (end - from) * easeOutExpo(t))
+      currentRef.current = next
+      setValue(next)
       if (t < 1) rafId = requestAnimationFrame(tick)
     }
-    rafId = requestAnimationFrame(tick)
 
+    rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
   }, [inView, end, duration, reduced])
 

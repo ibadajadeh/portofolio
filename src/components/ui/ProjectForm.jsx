@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, FolderGit2, Image as ImageIcon, Plus, Tag, Type, X } from 'lucide-react'
+import { AlignLeft, Check, FolderGit2, Globe, Image as ImageIcon, Plus, Tag, Type, X } from 'lucide-react'
 import { EASE } from '../../utils/motion'
 import Button from './Button'
 import BrandIcon from './BrandIcon'
 
 const inputClass =
-  'w-full rounded-2xl border border-white/12 bg-white/6 px-4 py-3.5 text-sm text-white placeholder:text-white/35 transition-colors duration-300 focus:border-primary-light/60 focus:bg-white/8 focus:outline-none'
+  'w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-sm text-ink placeholder:text-faint transition-colors duration-200 focus:border-primary focus:outline-none'
 
 const emptyForm = {
   title: '',
+  description: '',
   github: '',
-  tech: '',
+  live: '',
   image: '',
 }
 
@@ -37,10 +38,19 @@ export default function ProjectForm({ onAdd, initial }) {
     e.preventDefault()
     if (!form.title.trim() || !form.github.trim() || !form.image.trim()) return
 
+    const slug = form.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+
     onAdd({
-      id: form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      id: `${slug || 'project'}-${Date.now()}`,
       title: form.title.trim(),
+      description:
+        form.description.trim() ||
+        'A web application built with modern tools and clean architecture.',
       github: form.github.trim(),
+      live: form.live.trim() || undefined,
       image: form.image.trim(),
       tech: techList,
     })
@@ -56,12 +66,12 @@ export default function ProjectForm({ onAdd, initial }) {
       onSubmit={handleSubmit}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.3 }}
-      className="mt-8 flex flex-col gap-5"
+      className="mt-6 flex flex-col gap-5"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="project-title" className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60">
-            <Type className="size-3.5" />
+          <label htmlFor="project-title" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+            <Type className="size-3.5 text-primary" />
             Title
           </label>
           <input
@@ -76,8 +86,8 @@ export default function ProjectForm({ onAdd, initial }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="project-image" className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60">
-            <ImageIcon className="size-3.5" />
+          <label htmlFor="project-image" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+            <ImageIcon className="size-3.5 text-primary" />
             Photo / Image
           </label>
           <input
@@ -93,24 +103,56 @@ export default function ProjectForm({ onAdd, initial }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="project-github" className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60">
-          <BrandIcon name="github" className="size-3.5" />
-          GitHub link
+        <label htmlFor="project-description" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+          <AlignLeft className="size-3.5 text-primary" />
+          Description
         </label>
-        <input
-          id="project-github"
-          type="url"
-          required
-          value={form.github}
-          onChange={set('github')}
-          placeholder="https://github.com/username/repo"
-          className={inputClass}
+        <textarea
+          id="project-description"
+          rows={3}
+          value={form.description}
+          onChange={set('description')}
+          placeholder="Short description of what this project does…"
+          className={`${inputClass} resize-none`}
         />
       </div>
 
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="project-github" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+            <BrandIcon name="github" className="size-3.5 text-primary" />
+            GitHub link
+          </label>
+          <input
+            id="project-github"
+            type="url"
+            required
+            value={form.github}
+            onChange={set('github')}
+            placeholder="https://github.com/username/repo"
+            className={inputClass}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="project-live" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+            <Globe className="size-3.5 text-primary" />
+            Live URL (Optional)
+          </label>
+          <input
+            id="project-live"
+            type="url"
+            value={form.live}
+            onChange={set('live')}
+            placeholder="https://my-project.dev"
+            className={inputClass}
+          />
+        </div>
+      </div>
+
       <div className="flex flex-col gap-2">
-        <label className="inline-flex items-center gap-1.5 text-xs font-medium text-white/60">
-          <Tag className="size-3.5" />
+        <label className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+          <Tag className="size-3.5 text-primary" />
           Tech stack
         </label>
         <div className="flex gap-2">
@@ -124,7 +166,7 @@ export default function ProjectForm({ onAdd, initial }) {
                 addTech()
               }
             }}
-            placeholder="React, Tailwind, Node…"
+            placeholder="React, Tailwind, Laravel…"
             className={inputClass}
           />
           <Button
@@ -143,14 +185,14 @@ export default function ProjectForm({ onAdd, initial }) {
             {techList.map((t) => (
               <span
                 key={t}
-                className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/85"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink"
               >
                 {t}
                 <button
                   type="button"
                   onClick={() => removeTech(t)}
                   aria-label={`Remove ${t}`}
-                  className="text-white/40 transition-colors hover:text-white"
+                  className="text-muted transition-colors hover:text-ink"
                 >
                   <X className="size-3" />
                 </button>
@@ -171,10 +213,10 @@ export default function ProjectForm({ onAdd, initial }) {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
           >
             <Check className="size-4" />
-            Project added
+            Project added &amp; synced
           </motion.span>
         )}
       </div>

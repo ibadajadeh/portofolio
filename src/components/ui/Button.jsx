@@ -3,18 +3,18 @@ import { motion } from 'framer-motion'
 import { cn } from '../../utils/cn'
 
 const sizes = {
-  sm: 'px-3.5 py-1.5 text-xs',
-  md: 'px-5 py-2.5 text-sm',
+  sm: 'px-4 py-2 text-xs',
+  md: 'px-6 py-2.5 text-sm',
   lg: 'px-7 py-3 text-sm',
 }
 
 const styles = {
   primary:
-    'bg-white text-zinc-950 font-semibold hover:bg-slate-100 border border-white/20 shadow-sm transition-all',
+    'bg-primary text-white font-medium hover:bg-primary-hover border border-primary shadow-sm transition-colors',
   accent:
-    'bg-emerald-600/20 text-emerald-300 font-semibold border border-emerald-500/30 hover:bg-emerald-600/30 transition-all',
+    'bg-ink text-white font-medium hover:bg-ink/90 border border-ink transition-colors',
   ghost:
-    'border border-white/10 bg-white/[0.03] text-white/90 hover:bg-white/[0.08] hover:border-white/25 transition-all',
+    'bg-white text-ink font-medium border border-line-strong hover:border-ink hover:bg-surface transition-colors',
 }
 
 export default function Button({
@@ -33,12 +33,12 @@ export default function Button({
     const el = ref.current
     if (!el) return
     const rect = el.getBoundingClientRect()
-    const size = Math.max(rect.width, rect.height) * 2
+    const sizeVal = Math.max(rect.width, rect.height) * 2
     const ripple = {
       id: Date.now() + Math.random(),
-      x: e.clientX - rect.left - size / 2,
-      y: e.clientY - rect.top - size / 2,
-      size,
+      x: e.clientX - rect.left - sizeVal / 2,
+      y: e.clientY - rect.top - sizeVal / 2,
+      size: sizeVal,
     }
     setRipples((prev) => [...prev, ripple])
     window.setTimeout(() => {
@@ -60,8 +60,8 @@ export default function Button({
         onPointerDown={handlePointerDown}
         onClick={onClick}
         className={cn(
-          'relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium tracking-wide select-none',
-          'transition-all duration-200',
+          'relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full tracking-wide select-none',
+          'transition-colors duration-200',
           sizes[size],
           styles[variant],
         )}
@@ -73,7 +73,7 @@ export default function Button({
         {ripples.map((r) => (
           <span
             key={r.id}
-            className="pointer-events-none absolute rounded-full bg-white/20"
+            className="pointer-events-none absolute rounded-full bg-black/10"
             style={{
               left: r.x,
               top: r.y,

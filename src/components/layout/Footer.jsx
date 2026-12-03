@@ -8,8 +8,8 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-white/8 bg-background-deep/60 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+    <footer className="relative border-t border-line bg-surface-alt">
+      <div className="mx-auto max-w-6xl px-5 py-12 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row md:items-start">
           <div className="flex max-w-sm flex-col items-center gap-3 text-center md:items-start md:text-left">
             <a
@@ -21,15 +21,15 @@ export default function Footer() {
               className="flex items-center gap-2.5"
               aria-label="Go to top"
             >
-              <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-zinc-900/60">
-                <img src="/logo.png" alt="Ibad logo" className="size-full object-cover" />
+              <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg">
+                <img src="/logo.png?v=4" alt="Ibad logo" className="size-full object-contain" />
               </span>
-              <span className="font-display text-base font-semibold text-white">
+              <span className="font-display text-base font-bold text-ink">
                 {profile.firstName}
-                <span className="text-slate-400">.dev</span>
+                <span className="text-primary">.dev</span>
               </span>
             </a>
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-muted">
               Software Engineer building clean, dependable web applications.
             </p>
             <SocialLinks size="sm" />
@@ -44,7 +44,7 @@ export default function Footer() {
                   e.preventDefault()
                   scrollToTarget(link.href)
                 }}
-                className="text-xs text-slate-400 transition-colors duration-200 hover:text-white"
+                className="text-xs font-medium text-muted transition-colors duration-200 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -52,18 +52,21 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-6 sm:flex-row">
-          <p className="text-xs text-slate-500">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line-strong/60 pt-6 sm:flex-row">
+          <p className="text-xs text-muted">
             © {year} {profile.name}. All rights reserved.
           </p>
-          <button
-            type="button"
-            onClick={() => scrollToTop()}
-            aria-label="Back to top"
-            className="glass group flex size-9 items-center justify-center rounded-xl text-slate-400 transition-colors duration-200 hover:border-white/20 hover:text-white"
-          >
-            <ArrowUp className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
-          </button>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs text-muted">{profile.email}</span>
+            <button
+              type="button"
+              onClick={() => scrollToTop()}
+              aria-label="Back to top"
+              className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-white text-ink transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white"
+            >
+              <ArrowUp className="size-4" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

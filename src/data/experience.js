@@ -1,6 +1,6 @@
 export const experience = [
   {
-    period: '2024 — Present',
+    period: '2024 — Now',
     year: '2024',
     role: 'Senior High School Student',
     company: 'SMK Telkom Sidoarjo',
