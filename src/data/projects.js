@@ -29,29 +29,9 @@ export const projects = [
     image: '/projects/jobseek.png',
     tech: ['React', 'Node.js', 'WebSocket', 'Supabase'],
     github: 'https://github.com/TantoGanszzz/jobseek.git',
-    live: 'https://iotsmarthome.dev',
     accent: '#06b6d4',
   },
-  {
-    id: 'portfolio-website',
-    title: 'Personal Portfolio',
-    description:
-      'Modern personal portfolio built with React, Vite, Tailwind CSS, and Framer Motion for showcase and project documentation.',
-    image: '/projects/portfolio-website.png',
-    tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    github: 'https://github.com/ibadajadeh',
-    live: '/',
-    accent: '#6366f1',
-  },
-  {
-    id: 'task-management-app',
-    title: 'Task Management App',
-    description:
-      'A collaborative kanban workspace with drag-and-drop boards, realtime sync, priorities and keyboard-first navigation.',
-    image: '/projects/task-management-app.png',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Socket.io'],
-    github: 'https://github.com/ibadajadeh',
-    live: 'https://taskflow.dev',
-    accent: '#10b981',
-  },
+  
+
+
 ]

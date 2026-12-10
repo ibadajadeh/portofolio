@@ -11,14 +11,12 @@ export const profile = {
   name: 'M. Rizqullah Ibad',
   fullName: 'M. Rizqullah Izzatul Ibad',
   firstName: 'Ibad',
-  role: 'Software Engineer',
-  title: 'Full Stack & Frontend Developer',
+  role: 'Website Developer',
+  title: 'UI/UX Design & Frontend Developer',
   tagline:
     'Building modern, reliable web applications with clean code and intuitive user interfaces.',
   biography: [
-    'I am a software engineering student at SMK Telkom Sidoarjo (SIJA) focused on building modern web applications and intuitive user interfaces. Since 2024, I have been turning real-world ideas into functional products like Ternakku, Bengkelin, and JobSeek.',
-    'My core toolkit revolves around React, Tailwind CSS, Laravel, PHP Native, Node.js, and relational databases like MySQL and PostgreSQL. I care deeply about clean UI/UX design, maintainable code, and smooth end-user experiences.',
-  ],
+    'Saya adalah siswa jurusan Sistem Informatika, Jaringan, dan Aplikasi (SIJA) di SMK Telkom Sidoarjo yang berfokus pada pengembangan produk digital secara menyeluruh (end-to-end). Dengan menggabungkan keahlian sebagai Web Developer dan UI/UX Designer, saya merancang antarmuka yang intuitif dan berpusat pada pengguna—mulai dari riset hingga prototyping—lalu membangunnya menjadi aplikasi web dinamis yang cepat dan skalabel menggunakan Laravel, React, Next.js, serta Tailwind CSS.'  ],
   email: 'rizqullahibad119@gmail.com',
   phone: '+62 881-036-149-343',
   whatsapp: '0881036149343',

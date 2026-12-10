@@ -24,7 +24,7 @@ function Logo({ onClick }) {
       </span>
       <span className="font-display text-base font-bold tracking-tight text-ink">
         {profile.firstName}
-        <span className="text-primary">.dev</span>
+        <span className="text-primary"></span>
       </span>
     </a>
   )

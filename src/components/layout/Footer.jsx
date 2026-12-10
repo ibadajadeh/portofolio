@@ -26,7 +26,6 @@ export default function Footer() {
               </span>
               <span className="font-display text-base font-bold text-ink">
                 {profile.firstName}
-                <span className="text-primary">.dev</span>
               </span>
             </a>
             <p className="text-xs leading-relaxed text-muted">

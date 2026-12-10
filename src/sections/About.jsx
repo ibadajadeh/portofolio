@@ -82,7 +82,7 @@ export default function About() {
                 ABOUT ME // {profile.firstName.toUpperCase()}
               </span>
               <h3 className="mt-1 font-display text-2xl font-bold text-ink lg:mt-0">
-                {profile.firstName}.dev
+                {profile.fullName}
               </h3>
 
               <p className="mt-4 text-sm leading-relaxed text-ink/85 sm:text-base">
