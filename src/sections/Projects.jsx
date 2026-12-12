@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Plus } from 'lucide-react'
 import { useProjects } from '../hooks/useProjects'
 import SectionHeading from '../components/ui/SectionHeading'
 import Chip from '../components/ui/Chip'
 import BrandIcon from '../components/ui/BrandIcon'
 import Button from '../components/ui/Button'
 import ProjectModal from '../components/ui/ProjectModal'
+import ProjectsManagerModal from '../components/ui/ProjectsManagerModal'
 import { fadeUp, EASE } from '../utils/motion'
 
 function ProjectRow({ project, index, onSelect }) {
@@ -95,11 +96,24 @@ function ProjectRow({ project, index, onSelect }) {
 export default function Projects() {
   const { projects } = useProjects()
   const [selected, setSelected] = useState(null)
+  const [managerOpen, setManagerOpen] = useState(false)
+
+  // Keyboard shortcut Alt + P to toggle hidden project manager
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.altKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault()
+        setManagerOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   return (
     /* BAND 5 (Wireframe): White Band — Alternating Zig-Zag 2-Column Rows */
     <section id="projects" className="relative scroll-mt-20 bg-background py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Featured work"
           title="Projects I've"
@@ -123,9 +137,27 @@ export default function Projects() {
             ))
           )}
         </div>
+
+        {/* Discreet hidden trigger in bottom-right of Projects section (nearly invisible until hovered) */}
+        <div className="mt-10 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setManagerOpen(true)}
+            aria-label="Manage projects"
+            title="Quick Project Manager (Alt + P)"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 font-mono text-[11px] text-muted opacity-15 transition-all duration-300 hover:border-line-strong hover:bg-surface hover:text-ink hover:opacity-100 focus:border-line-strong focus:bg-surface focus:text-ink focus:opacity-100"
+          >
+            <Plus className="size-3.5" />
+            <span>Manage</span>
+          </button>
+        </div>
       </div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectsManagerModal
+        open={managerOpen}
+        onClose={() => setManagerOpen(false)}
+      />
     </section>
   )
 }

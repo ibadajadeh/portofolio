@@ -22,14 +22,14 @@ export default function Footer() {
               aria-label="Go to top"
             >
               <span className="flex size-8 items-center justify-center overflow-hidden rounded-lg">
-                <img src="/logo.png?v=4" alt="Ibad logo" className="size-full object-contain" />
+                <img src="/logo.png?v=5" alt="Ibad logo" className="size-full object-contain" />
               </span>
               <span className="font-display text-base font-bold text-ink">
                 {profile.firstName}
               </span>
             </a>
             <p className="text-xs leading-relaxed text-muted">
-              Software Engineer building clean, dependable web applications.
+              {profile.title} building clean, dependable web applications.
             </p>
             <SocialLinks size="sm" />
           </div>

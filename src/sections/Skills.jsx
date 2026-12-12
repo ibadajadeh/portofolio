@@ -111,28 +111,48 @@ export default function Skills() {
                     transition={{ duration: 0.25, ease: EASE }}
                     className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
                   >
-                    {category.skills.map((skill) => {
+                    {category.skills.map((skill, sIdx) => {
                       const matchedProjects = skillUsage.get(skill.name) ?? []
                       return (
                         <div
                           key={skill.name}
                           className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-white"
                         >
-                          <div className="flex items-center gap-3">
-                            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white font-mono text-xs font-bold text-primary">
-                              {skill.code}
-                            </span>
-                            <div>
-                              <p className="font-display text-base font-bold text-ink">
-                                {skill.name}
-                              </p>
-                              <p className="font-mono text-[10px] tracking-wider text-muted uppercase">
-                                {skill.role}
-                              </p>
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white font-mono text-xs font-bold text-primary">
+                                {skill.code}
+                              </span>
+                              <div>
+                                <p className="font-display text-base font-bold text-ink">
+                                  {skill.name}
+                                </p>
+                                <p className="font-mono text-[10px] tracking-wider text-muted uppercase">
+                                  {skill.role}
+                                </p>
+                              </div>
                             </div>
+
+                            <span className="rounded-full bg-primary-tint px-2.5 py-0.5 font-mono text-xs font-semibold text-primary tabular-nums">
+                              {skill.level}%
+                            </span>
                           </div>
 
-                          <div className="border-t border-line/80 pt-2.5">
+                          {/* Flat solid progress bar */}
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-alt">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${skill.level}%` }}
+                              transition={{
+                                duration: 0.6,
+                                delay: sIdx * 0.05,
+                                ease: EASE,
+                              }}
+                              className="h-full rounded-full bg-primary"
+                            />
+                          </div>
+
+                          <div className="border-t border-line/80 pt-2">
                             {matchedProjects.length > 0 ? (
                               <p className="text-xs text-muted">
                                 <span className="font-mono text-[10px] font-semibold text-primary uppercase">
@@ -190,14 +210,32 @@ export default function Skills() {
                     {category.description}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill.name}
-                        className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink/85"
-                      >
-                        {skill.name}
-                      </span>
+                  {/* Percentage progress bars inside each category card */}
+                  <div className="mt-5 flex flex-col gap-3">
+                    {category.skills.map((skill, sIdx) => (
+                      <div key={skill.name}>
+                        <div className="mb-1 flex items-center justify-between text-xs">
+                          <span className="font-medium text-ink">
+                            {skill.name}
+                          </span>
+                          <span className="font-mono text-[11px] font-medium text-primary tabular-nums">
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-alt">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${skill.level}%` }}
+                            viewport={{ once: true, margin: '-40px' }}
+                            transition={{
+                              duration: 0.7,
+                              delay: sIdx * 0.06,
+                              ease: EASE,
+                            }}
+                            className="h-full rounded-full bg-primary"
+                          />
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>

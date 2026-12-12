@@ -11,8 +11,8 @@ export const profile = {
   name: 'M. Rizqullah Ibad',
   fullName: 'M. Rizqullah Izzatul Ibad',
   firstName: 'Ibad',
-  role: 'Website Developer',
-  title: 'UI/UX Design & Frontend Developer',
+  role: 'Website Development & UI/UX Design',
+  title: 'Website Development & UI/UX Design',
   tagline:
     'Building modern, reliable web applications with clean code and intuitive user interfaces.',
   biography: [

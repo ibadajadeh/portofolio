@@ -20,7 +20,7 @@ function Logo({ onClick }) {
       aria-label="Go to top"
     >
       <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-105">
-        <img src="/logo.png?v=4" alt="Ibad logo" className="size-full object-contain" />
+        <img src="/logo.png?v=5" alt="Ibad logo" className="size-full object-contain" />
       </span>
       <span className="font-display text-base font-bold tracking-tight text-ink">
         {profile.firstName}

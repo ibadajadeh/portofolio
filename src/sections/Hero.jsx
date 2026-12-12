@@ -373,14 +373,14 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-4 font-display text-xl font-medium text-ink/80 sm:text-2xl"
           >
-            Software Engineer &amp; Frontend Developer
+            {profile.title}
           </motion.p>
 
           <motion.p
             variants={fadeUp}
             className="mt-4 max-w-lg text-base leading-relaxed text-muted"
           >
-            Specializing in modern web applications, responsive user interfaces, and scalable architectures with React, Laravel, and Tailwind CSS.
+            {profile.tagline}
           </motion.p>
 
           {/* Solid Olive-Green Pill CTA + Outline Pill */}

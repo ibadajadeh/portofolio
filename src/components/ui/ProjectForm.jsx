@@ -1,6 +1,17 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { AlignLeft, Check, FolderGit2, Globe, Image as ImageIcon, Plus, Tag, Type, X } from 'lucide-react'
+import {
+  AlignLeft,
+  Check,
+  FolderGit2,
+  Globe,
+  Image as ImageIcon,
+  Plus,
+  Tag,
+  Type,
+  Upload,
+  X,
+} from 'lucide-react'
 import { EASE } from '../../utils/motion'
 import Button from './Button'
 import BrandIcon from './BrandIcon'
@@ -21,6 +32,8 @@ export default function ProjectForm({ onAdd, initial }) {
   const [techList, setTechList] = useState(initial?.tech ?? [])
   const [techInput, setTechInput] = useState('')
   const [added, setAdded] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const fileInputRef = useRef(null)
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
 
@@ -33,6 +46,42 @@ export default function ProjectForm({ onAdd, initial }) {
   }
 
   const removeTech = (t) => setTechList((prev) => prev.filter((x) => x !== t))
+
+  const handleImagePick = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setUploading(true)
+    const reader = new FileReader()
+    reader.onload = async () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : ''
+      if (!dataUrl) {
+        setUploading(false)
+        return
+      }
+      try {
+        const res = await fetch('/__api/upload-project-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: file.name, dataUrl }),
+        })
+        if (res.ok) {
+          const data = await res.json()
+          if (data?.path) {
+            setForm((f) => ({ ...f, image: data.path }))
+            setUploading(false)
+            return
+          }
+        }
+      } catch {
+        // Fallback to dataUrl if not running Vite dev server
+      }
+      setForm((f) => ({ ...f, image: dataUrl }))
+      setUploading(false)
+    }
+    reader.readAsDataURL(file)
+    e.target.value = ''
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -58,7 +107,7 @@ export default function ProjectForm({ onAdd, initial }) {
     setForm(emptyForm)
     setTechList([])
     setAdded(true)
-    window.setTimeout(() => setAdded(false), 2200)
+    window.setTimeout(() => setAdded(false), 2400)
   }
 
   return (
@@ -66,10 +115,10 @@ export default function ProjectForm({ onAdd, initial }) {
       onSubmit={handleSubmit}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.3 }}
-      className="mt-6 flex flex-col gap-5"
+      className="flex flex-col gap-4"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="project-title" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
             <Type className="size-3.5 text-primary" />
             Title
@@ -85,31 +134,50 @@ export default function ProjectForm({ onAdd, initial }) {
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="project-image" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
             <ImageIcon className="size-3.5 text-primary" />
             Photo / Image
           </label>
-          <input
-            id="project-image"
-            type="text"
-            required
-            value={form.image}
-            onChange={set('image')}
-            placeholder="/projects/my-project.png or https://…"
-            className={inputClass}
-          />
+          <div className="flex gap-2">
+            <input
+              id="project-image"
+              type="text"
+              required
+              value={form.image}
+              onChange={set('image')}
+              placeholder="/projects/my-project.png or upload →"
+              className={inputClass}
+            />
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              onChange={handleImagePick}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              title="Upload image file to public/projects"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-line-strong bg-white px-3.5 text-xs font-medium text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
+            >
+              <Upload className="size-3.5" />
+              <span>{uploading ? '...' : 'Upload'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="project-description" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
           <AlignLeft className="size-3.5 text-primary" />
           Description
         </label>
         <textarea
           id="project-description"
-          rows={3}
+          rows={2}
           value={form.description}
           onChange={set('description')}
           placeholder="Short description of what this project does…"
@@ -117,8 +185,8 @@ export default function ProjectForm({ onAdd, initial }) {
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="project-github" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
             <BrandIcon name="github" className="size-3.5 text-primary" />
             GitHub link
@@ -134,7 +202,7 @@ export default function ProjectForm({ onAdd, initial }) {
           />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="project-live" className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
             <Globe className="size-3.5 text-primary" />
             Live URL (Optional)
@@ -150,7 +218,7 @@ export default function ProjectForm({ onAdd, initial }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         <label className="inline-flex items-center gap-1.5 text-xs font-medium text-ink">
           <Tag className="size-3.5 text-primary" />
           Tech stack
@@ -181,7 +249,7 @@ export default function ProjectForm({ onAdd, initial }) {
           </Button>
         </div>
         {techList.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-1 flex flex-wrap gap-1.5">
             {techList.map((t) => (
               <span
                 key={t}
@@ -192,7 +260,7 @@ export default function ProjectForm({ onAdd, initial }) {
                   type="button"
                   onClick={() => removeTech(t)}
                   aria-label={`Remove ${t}`}
-                  className="text-muted transition-colors hover:text-ink"
+                  className="cursor-pointer text-muted transition-colors hover:text-ink"
                 >
                   <X className="size-3" />
                 </button>
@@ -202,10 +270,10 @@ export default function ProjectForm({ onAdd, initial }) {
         )}
       </div>
 
-      <div className="mt-2 flex items-center gap-4">
+      <div className="mt-1 flex flex-wrap items-center gap-4">
         <Button type="submit" className="self-start">
           <FolderGit2 className="size-4" />
-          {initial ? 'Update Project' : 'Add Project'}
+          {initial ? 'Update Project' : 'Save to Projects'}
         </Button>
 
         {added && (
@@ -213,10 +281,10 @@ export default function ProjectForm({ onAdd, initial }) {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-primary"
           >
             <Check className="size-4" />
-            Project added &amp; synced
+            Project saved!
           </motion.span>
         )}
       </div>
